@@ -86,14 +86,30 @@ var Login = func(ctx *gin.Context) {
 		"mobilePhoneNumber": params.MobilePhoneNumber,
 	}
 
-	url := "https://podcaster-api.xiaoyuzhoufm.com/v1/auth/login-with-sms"
+	// podcaster-api.xiaoyuzhoufm.com/v1/auth/login-with-sms returns 404 now.
+	// The live endpoint is the app API below. It accepts a code requested
+	// in the official app, so /sendCode failing on the slider captcha does
+	// not block login.
+	url := "https://api.xiaoyuzhoufm.com/v1/auth/loginOrSignUpWithSMS"
 	headers := map[string]string{
-		"accept":          "application/json, text/plain, */*",
-		"accept-language": "zh-CN,zh;q=0.9,en;q=0.8,en-GB;q=0.7,en-US;q=0.6",
-		"content-type":    "application/json;charset=UTF-8",
-		"origin":          "https://podcaster.xiaoyuzhoufm.com",
-		"referer":         "https://podcaster.xiaoyuzhoufm.com/",
-		"user-agent":      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Edg/146.0.0.0",
+		"Host":                        "api.xiaoyuzhoufm.com",
+		"User-Agent":                  "Xiaoyuzhou/2.57.1 (build:1576; iOS 17.4.1)",
+		"Market":                      "AppStore",
+		"App-BuildNo":                 "1576",
+		"OS":                          "ios",
+		"Manufacturer":                "Apple",
+		"BundleID":                    "app.podcast.cosmos",
+		"Connection":                  "keep-alive",
+		"abtest-info":                 "{\"old_user_discovery_feed\":\"enable\"}",
+		"Accept-Language":             "zh-Hant-HK;q=1.0, zh-Hans-CN;q=0.9",
+		"Model":                       "iPhone14,2",
+		"app-permissions":             "4",
+		"Accept":                      "*/*",
+		"Content-Type":                "application/json",
+		"App-Version":                 "2.57.1",
+		"WifiConnected":               "true",
+		"OS-Version":                  "17.4.1",
+		"x-custom-xiaoyuzhou-app-dev": "",
 	}
 	res, code, err := utils.Request(url, http.MethodPost, p, headers)
 	if err != nil {
